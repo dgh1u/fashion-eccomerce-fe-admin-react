@@ -1,0 +1,19 @@
+.bg-login {
+    background-image: url('@/assets/bg-login.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.host-footer {
+    font-size: 2.2em;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #000000;
+}
+
+.logo-text-footer {
+    font-family: "Kaushan Script", cursive;
+    line-height: 1;
+    text-align: center;
+}

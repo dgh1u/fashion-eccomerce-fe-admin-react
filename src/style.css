@@ -1,0 +1,131 @@
+@import url('https://fonts.googleapis.com/css2?family=Kaushan+Script&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.bg-login {
+    background-image: url('assets/bg-login.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.host-footer {
+    font-size: 2.2em;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #000000;
+}
+
+.logo-text-footer {
+    font-family: 'Kaushan Script', cursive;
+    line-height: 1;
+    text-align: center;
+}
+
+.loader {
+    border: 2px solid white;
+    border-right-color: transparent;
+    border-radius: 50%;
+    width: 16px;
+    height: 16px;
+    animation: spin 0.8s linear infinite;
+    margin-right: 8px;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes draw {
+    0% {
+        stroke-dasharray: 0, 100;
+        stroke-dashoffset: 100;
+    }
+
+    100% {
+        stroke-dasharray: 100, 100;
+        stroke-dashoffset: 0;
+    }
+}
+
+.tick-path {
+    stroke-dasharray: 100, 100;
+    stroke-dashoffset: 100;
+    animation: draw 2s ease-in-out forwards;
+}
+
+@keyframes fade-in {
+    0% {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.animate-fade-in {
+    animation: fade-in 0.8s ease-in-out forwards;
+}
+
+input:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+}
+
+.blue-button {
+    color: #1890ff;
+    padding-bottom: 8px !important;
+}
+
+.blue-button:hover,
+.blue-button:focus {
+    background-color: rgba(24, 144, 255, 0.2) !important;
+    padding-bottom: 8px !important;
+}
+
+.green-button {
+    color: #52c41a;
+    padding-bottom: 8px !important;
+}
+
+.green-button:hover,
+.green-button:focus {
+    background-color: rgba(82, 196, 26, 0.2) !important;
+    padding-bottom: 8px !important;
+}
+
+.red-button {
+    color: #ff7875;
+    padding-bottom: 8px !important;
+}
+
+.red-button:hover,
+.red-button:focus {
+    background-color: rgba(255, 120, 117, 0.2) !important;
+    padding-bottom: 8px !important;
+}
+
+@font-face {
+    font-family: "Peanut Butter";
+    src: url("@/assets/fonts/Peanut Butter.ttf") format("truetype"),
+        url("@/assets/fonts/Peanut Butter.otf") format("opentype");
+    font-weight: normal;
+    font-style: normal;
+}
+
+body {
+    margin: 0;
+    font-family: "Nunito", sans-serif;
+}
