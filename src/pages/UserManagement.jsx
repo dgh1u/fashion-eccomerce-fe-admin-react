@@ -226,7 +226,7 @@ const UserManagement = () => {
                             <Option value={null}>Tất cả vai trò</Option>
                             <Option value="ADMIN">👑 Admin</Option>
                             <Option value="CUSTOMER">👤 Người dùng</Option>
-                            <Option value="EMPLOYEE">💼 Nhân viên</Option>
+
                         </Select>
                     </div>
 
