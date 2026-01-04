@@ -16,7 +16,7 @@ import {
 const Header = () => {
     const location = useLocation();
     const navigate = useNavigate();
-    const { user, logout } = useAuthStore();
+    const { user, avatar, logout } = useAuthStore();
     const [isDropdownOpen, setIsDropdownOpen] = useState(false);
 
     const pageTitles = {
@@ -76,10 +76,23 @@ const Header = () => {
                             onClick={() => setIsDropdownOpen(!isDropdownOpen)}
                             className="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-gray-100 transition-all duration-200"
                         >
-                            <div className="text-right">
+                            <div className="text-right hidden sm:block">
                                 <p className="text-sm font-semibold text-gray-800">{user?.fullName || 'Người dùng'}</p>
                                 <p className="text-xs text-gray-500">{user?.role?.name || 'Admin'}</p>
                             </div>
+                            {avatar ? (
+                                <img
+                                    src={avatar}
+                                    alt="Avatar"
+                                    className="w-10 h-10 rounded-full object-cover ring-2 ring-gray-200"
+                                />
+                            ) : (
+                                <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center ring-2 ring-gray-200">
+                                    <span className="text-white font-semibold text-sm">
+                                        {user?.fullName?.charAt(0)?.toUpperCase() || '?'}
+                                    </span>
+                                </div>
+                            )}
                         </button>
 
                         {/* Dropdown Menu */}
