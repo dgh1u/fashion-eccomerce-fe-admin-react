@@ -17,6 +17,7 @@ const OrderDetail = ({ open, onClose, orderId, onOrderCancelled }) => {
         }
     }, [open, orderId]);
 
+    // Hàm tải chi tiết đơn hàng từ API
     const fetchOrderDetail = async () => {
         setLoading(true);
         try {
@@ -35,6 +36,7 @@ const OrderDetail = ({ open, onClose, orderId, onOrderCancelled }) => {
         }
     };
 
+    // Hàm tải hình ảnh của từng sản phẩm trong đơn hàng
     const loadOrderItemImages = async (orderData) => {
         if (!orderData?.orderItems) return;
 
@@ -72,6 +74,7 @@ const OrderDetail = ({ open, onClose, orderId, onOrderCancelled }) => {
         setOrder({ ...orderData, orderItems: updatedItems });
     };
 
+    // Hàm hiển thị xác nhận trước khi hủy đơn hàng
     const confirmCancelOrder = () => {
         Modal.confirm({
             title: 'Xác nhận hủy đơn hàng',
@@ -82,6 +85,7 @@ const OrderDetail = ({ open, onClose, orderId, onOrderCancelled }) => {
         });
     };
 
+    // Hàm xử lý hủy đơn hàng
     const handleCancelOrder = async () => {
         try {
             const { cancelOrder } = await import('../apis/orderService');
@@ -95,6 +99,7 @@ const OrderDetail = ({ open, onClose, orderId, onOrderCancelled }) => {
         }
     };
 
+    // Hàm xử lý thay đổi trạng thái đơn hàng
     const handleStatusChange = async (newStatus) => {
         setUpdatingStatus(true);
         try {
@@ -112,6 +117,7 @@ const OrderDetail = ({ open, onClose, orderId, onOrderCancelled }) => {
         }
     };
 
+    // Hàm định dạng số tiền theo định dạng Việt Nam
     const formatCurrency = (amount) => {
         return new Intl.NumberFormat('vi-VN', {
             style: 'currency',
@@ -119,11 +125,13 @@ const OrderDetail = ({ open, onClose, orderId, onOrderCancelled }) => {
         }).format(amount);
     };
 
+    // Hàm định dạng ngày giờ
     const formatDateTime = (dateTime) => {
         if (!dateTime) return 'N/A';
         return dayjs(dateTime).format('DD/MM/YYYY HH:mm');
     };
 
+    // Hàm trả về màu sắc tương ứng với trạng thái đơn hàng
     const getStatusColor = (status) => {
         const statusColors = {
             pending: 'orange',
@@ -133,6 +141,7 @@ const OrderDetail = ({ open, onClose, orderId, onOrderCancelled }) => {
         return statusColors[status] || 'default';
     };
 
+    // Hàm trả về văn bản hiển thị tương ứng với trạng thái đơn hàng
     const getStatusText = (status) => {
         const statusTexts = {
             pending: 'Chờ thanh toán',
@@ -142,6 +151,7 @@ const OrderDetail = ({ open, onClose, orderId, onOrderCancelled }) => {
         return statusTexts[status] || status;
     };
 
+    // Hàm xử lý khi ảnh bị lỗi tải
     const handleImageError = (e) => {
         e.target.style.display = 'none';
     };

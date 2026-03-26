@@ -14,6 +14,7 @@ const AddUser = ({ open, onClose, onUserAdded }) => {
         }
     }, [open, form]);
 
+    // Hàm xử lý submit form thêm người dùng mới vào hệ thống
     const handleSubmit = async () => {
         try {
             const values = await form.validateFields();

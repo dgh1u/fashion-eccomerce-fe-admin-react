@@ -17,6 +17,7 @@ const ProductDetail = ({ open, onClose, productId, onProductUpdated }) => {
         }
     }, [open, productId]);
 
+    // Hàm tải chi tiết sản phẩm và hình ảnh từ API
     const fetchProductDetail = async () => {
         setLoading(true);
         try {
@@ -60,6 +61,7 @@ const ProductDetail = ({ open, onClose, productId, onProductUpdated }) => {
         }
     };
 
+    // Hàm xử lý ẩn/hiện sản phẩm
     const handleToggleVisibility = async () => {
         setIsTogglingVisibility(true);
         try {
@@ -77,18 +79,21 @@ const ProductDetail = ({ open, onClose, productId, onProductUpdated }) => {
         }
     };
 
+    // Hàm chuyển sang ảnh trước trong gallery
     const prevImage = () => {
         if (galleryImages.length > 0) {
             setCurrentImageIndex((prev) => (prev === 0 ? galleryImages.length - 1 : prev - 1));
         }
     };
 
+    // Hàm chuyển sang ảnh tiếp theo trong gallery
     const nextImage = () => {
         if (galleryImages.length > 0) {
             setCurrentImageIndex((prev) => (prev === galleryImages.length - 1 ? 0 : prev + 1));
         }
     };
 
+    // Hàm trả về màu sắc tương ứng với loại sản phẩm
     const getClassColor = (firstClass) => {
         switch (firstClass) {
             case 'QUAN_AO':
@@ -102,6 +107,7 @@ const ProductDetail = ({ open, onClose, productId, onProductUpdated }) => {
         }
     };
 
+    // Hàm trả về tên hiển thị tương ứng với loại sản phẩm
     const getClassDisplay = (firstClass) => {
         switch (firstClass) {
             case 'QUAN_AO':
@@ -115,12 +121,14 @@ const ProductDetail = ({ open, onClose, productId, onProductUpdated }) => {
         }
     };
 
+    // Hàm trả về tên hiển thị giới tính
     const getGenderDisplay = (gender) => {
         if (gender === true) return 'Nam';
         if (gender === false) return 'Nữ';
         return 'Không xác định';
     };
 
+    // Hàm định dạng số tiền theo định dạng Việt Nam
     const formatCurrency = (value) => {
         return new Intl.NumberFormat('vi-VN', {
             style: 'currency',
@@ -128,6 +136,7 @@ const ProductDetail = ({ open, onClose, productId, onProductUpdated }) => {
         }).format(value);
     };
 
+    // Hàm định dạng ngày giờ
     const formatDateTime = (dateString) => {
         if (!dateString) return '';
         const date = new Date(dateString);

@@ -12,6 +12,7 @@ const UserDetail = ({ open, onClose, userId }) => {
         }
     }, [open, userId]);
 
+    // Hàm tải chi tiết thông tin người dùng từ API
     const fetchUserDetail = async () => {
         setLoading(true);
         try {
@@ -31,6 +32,7 @@ const UserDetail = ({ open, onClose, userId }) => {
         }
     };
 
+    // Hàm trả về style và label tương ứng với vai trò
     const getRoleStyle = (roleId) => {
         const styles = {
             ADMIN: { color: 'red', label: '👑 Admin' },

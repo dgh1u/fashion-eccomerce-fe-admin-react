@@ -47,7 +47,7 @@ export default function CreateProduct() {
     const [isInventoryValid, setIsInventoryValid] = useState(false);
     const sizeInventoryRef = useRef(null);
 
-    // Get second class options based on first class
+    // Hàm trả về danh sách tùy chọn phân loại cấp 2 dựa trên phân loại cấp 1
     const getSecondClassOptions = () => {
         switch (formData.criteria.firstClass) {
             case 'QUAN_AO':
@@ -61,6 +61,7 @@ export default function CreateProduct() {
         }
     };
 
+    // Hàm trả về nhãn phân loại cấp 2 dựa trên phân loại cấp 1
     const getSecondClassLabel = () => {
         switch (formData.criteria.firstClass) {
             case 'QUAN_AO': return 'Loại quần áo';
@@ -70,6 +71,7 @@ export default function CreateProduct() {
         }
     };
 
+    // Hàm trả về placeholder phân loại cấp 2 dựa trên phân loại cấp 1
     const getSecondClassPlaceholder = () => {
         switch (formData.criteria.firstClass) {
             case 'QUAN_AO': return 'Chọn loại quần áo';
@@ -79,6 +81,7 @@ export default function CreateProduct() {
         }
     };
 
+    // Hàm xử lý khi người dùng chọn nhiều file ảnh
     const handleMultipleFileChange = (e) => {
         const selectedFiles = Array.from(e.target.files);
 
@@ -105,6 +108,7 @@ export default function CreateProduct() {
         e.target.value = null;
     };
 
+    // Hàm xóa một ảnh đã tải lên
     const removeUploadedImage = (index) => {
         if (uploadedImages[index]) {
             URL.revokeObjectURL(uploadedImages[index].preview);
@@ -114,6 +118,7 @@ export default function CreateProduct() {
         }
     };
 
+    // Hàm di chuyển ảnh sang trái
     const moveImageLeft = (index) => {
         if (index > 0) {
             const newImages = [...uploadedImages];
@@ -122,6 +127,7 @@ export default function CreateProduct() {
         }
     };
 
+    // Hàm di chuyển ảnh sang phải
     const moveImageRight = (index) => {
         if (index < uploadedImages.length - 1) {
             const newImages = [...uploadedImages];
@@ -130,10 +136,12 @@ export default function CreateProduct() {
         }
     };
 
+    // Hàm xử lý kiểm tra tính hợp lệ của dữ liệu tồn kho
     const handleInventoryValidation = (isValid) => {
         setIsInventoryValid(isValid);
     };
 
+    // Hàm kiểm tra tính hợp lệ của biểu mẫu trước khi tạo sản phẩm
     const validateForm = () => {
         // Validate số lượng ảnh (2-8 ảnh)
         if (uploadedImages.length < 2) {
@@ -230,6 +238,7 @@ export default function CreateProduct() {
         return true;
     };
 
+    // Hàm xử lý tạo sản phẩm mới và tải lên hình ảnh
     const handleCreateProduct = () => {
         if (!validateForm()) return;
 
@@ -272,6 +281,7 @@ export default function CreateProduct() {
         });
     };
 
+    // Hàm xóa hết dữ liệu trong biểu mẫu và đặt lại về trạng thái ban đầu
     const resetForm = () => {
         setFormData({
             title: '',

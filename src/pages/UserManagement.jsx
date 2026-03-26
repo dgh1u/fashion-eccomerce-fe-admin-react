@@ -84,6 +84,7 @@ const UserManagement = () => {
         },
     ];
 
+    // Hàm tải danh sách người dùng từ API với bộ lọc
     const fetchUsers = async () => {
         setLoading(true);
         try {
@@ -113,6 +114,7 @@ const UserManagement = () => {
         fetchUsers();
     }, [pagination.current, pagination.pageSize, selectedRole]);
 
+    // Hàm xử lý khi thay đổi trang hoặc số lượng hiển thị
     const handleTableChange = (paginationObj) => {
         setPagination({
             ...pagination,
@@ -121,30 +123,36 @@ const UserManagement = () => {
         });
     };
 
+    // Hàm xử lý khi tìm kiếm người dùng
     const handleSearch = () => {
         setPagination({ ...pagination, current: 1 });
         fetchUsers();
     };
 
+    // Hàm xử lý khi thay đổi bộ lọc
     const handleFilterChange = () => {
         setPagination({ ...pagination, current: 1 });
         fetchUsers();
     };
 
+    // Hàm xử lý xem chi tiết người dùng
     const viewUser = (record) => {
         setSelectedUserId(record.id);
         setShowUserDetailPopup(true);
     };
 
+    // Hàm xử lý chỉnh sửa thông tin người dùng
     const editUser = (record) => {
         setSelectedUserId(record.id);
         setShowEditUserPopup(true);
     };
 
+    // Hàm mở popup thêm người dùng mới
     const openAddUserPopup = () => {
         setShowAddUserPopup(true);
     };
 
+    // Hàm xử lý khóa hoặc mở khóa tài khoản người dùng
     const toggleUserBlock = async (record) => {
         const newBlockStatus = !record.block;
         const actionText = newBlockStatus ? 'khóa' : 'mở khóa';

@@ -53,6 +53,7 @@ const SizeInventoryForm = forwardRef(({ value = {}, onChange, onValidate }, ref)
         }
     }, [isValid, onValidate]);
 
+    // Hàm kiểm tra tính hợp lệ của số lượng tồn kho
     const validateQuantity = (sizeId, quantity) => {
         const newErrors = { ...errors };
         delete newErrors[sizeId];
@@ -66,12 +67,14 @@ const SizeInventoryForm = forwardRef(({ value = {}, onChange, onValidate }, ref)
         setErrors(newErrors);
     };
 
+    // Hàm xử lý khi số lượng tồn kho thay đổi
     const handleQuantityChange = (sizeId, value) => {
         const quantity = Number(value) || 0;
         setInventoryData({ ...inventoryData, [sizeId]: quantity });
         validateQuantity(sizeId, quantity);
     };
 
+    // Hàm trả về mô tả chi tiết của size
     const getSizeDescription = (sizeName) => {
         const descriptions = {
             S: 'Small',

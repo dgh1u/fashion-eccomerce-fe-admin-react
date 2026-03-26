@@ -14,6 +14,7 @@ export default function ActionManagement() {
         total: 0,
     });
 
+    // Hàm tải danh sách hoạt động của người dùng và sản phẩm theo userId
     const fetchActions = async () => {
         setLoading(true);
         try {
@@ -70,15 +71,18 @@ export default function ActionManagement() {
         fetchActions();
     }, [pagination.current, pagination.pageSize]);
 
+    // Hàm xử lý khi thay đổi bộ lọc
     const handleFilterChange = () => {
         setPagination({ ...pagination, current: 1 });
         fetchActions();
     };
 
+    // Hàm xử lý khi chuyển trang
     const handlePageChange = (page) => {
         setPagination({ ...pagination, current: page });
     };
 
+    // Hàm định dạng thời gian từ mảng sang chuỗi
     const formatTime = (arr) => {
         if (!Array.isArray(arr) || arr.length !== 6) return '';
         const [y, m, d, hh, mm, ss] = arr;
@@ -88,6 +92,7 @@ export default function ActionManagement() {
         );
     };
 
+    // Hàm trả về icon tương ứng với loại hoạt động
     const actionIcon = (type) => {
         const icons = {
             CREATE: PlusCircle,
@@ -97,6 +102,7 @@ export default function ActionManagement() {
         return icons[type] || PlusCircle;
     };
 
+    // Hàm trả về màu sắc tương ứng với loại hoạt động
     const actionColor = (type) => {
         const colors = {
             CREATE: 'bg-blue-500',

@@ -10,6 +10,7 @@ import {
     ShoppingCart,
     Store
 } from 'lucide-react';
+import logo from '../assets/logo.png';
 
 const Sidebar = () => {
     const location = useLocation();
@@ -28,9 +29,7 @@ const Sidebar = () => {
         <div className="flex flex-col h-full bg-gradient-to-b from-slate-900 via-slate-800 to-slate-900">
             {/* Logo Section */}
             <div className="flex items-center justify-center h-28 mt-4 mb-6">
-                <div className="logo-text-footer">
-                    <div className="host-footer">28.Host</div>
-                </div>
+                <img src={logo} alt="Logo" className="h-16" />
             </div>
 
             {/* Navigation Menu */}

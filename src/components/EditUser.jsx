@@ -14,6 +14,7 @@ const EditUser = ({ open, onClose, userId, onUserUpdated }) => {
         }
     }, [open, userId]);
 
+    // Hàm tải dữ liệu người dùng từ API và điền vào form
     const fetchUserData = async () => {
         try {
             const { getUserById } = await import('../apis/userService');
@@ -33,6 +34,7 @@ const EditUser = ({ open, onClose, userId, onUserUpdated }) => {
         }
     };
 
+    // Hàm xử lý submit form cập nhật thông tin người dùng
     const handleSubmit = async () => {
         try {
             const values = await form.validateFields();

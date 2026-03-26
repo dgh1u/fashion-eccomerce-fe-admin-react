@@ -43,6 +43,7 @@ const Dashboard = () => {
         fetchDashboardData();
     }, []);
 
+    // Hàm tải dữ liệu thống kê và doanh thu cho dashboard
     const fetchDashboardData = async () => {
         try {
             setLoading(true);
@@ -99,6 +100,7 @@ const Dashboard = () => {
         }
     };
 
+    // Hàm định dạng số tiền theo định dạng Việt Nam
     const formatCurrency = (value) => {
         return new Intl.NumberFormat('vi-VN').format(value);
     };

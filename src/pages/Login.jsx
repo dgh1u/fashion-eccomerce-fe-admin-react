@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../stores/authStore';
+import logo from '../assets/logo.png';
 
 const Login = () => {
     const [email, setEmail] = useState('');
@@ -13,6 +14,7 @@ const Login = () => {
     const navigate = useNavigate();
     const { login } = useAuthStore();
 
+    // Hàm kiểm tra tính hợp lệ của dữ liệu email và mật khẩu
     const validateInput = () => {
         const newErrors = {};
 
@@ -32,6 +34,7 @@ const Login = () => {
         return Object.keys(newErrors).length === 0;
     };
 
+    // Hàm xóa lỗi của một trường cụ thể
     const clearError = (field) => {
         if (errors[field]) {
             setErrors(prev => ({ ...prev, [field]: '' }));
@@ -39,6 +42,7 @@ const Login = () => {
         setGeneralError('');
     };
 
+    // Hàm xử lý đăng nhập vào hệ thống
     const handleLogin = async (e) => {
         e.preventDefault();
         setLoading(true);
@@ -61,8 +65,8 @@ const Login = () => {
     return (
         <div className="flex items-center justify-center min-h-screen bg-login">
             <div className="w-full max-w-md p-6 bg-white rounded-lg shadow-2xl">
-                <div className="logo-text-footer pb-4">
-                    <div className="host-footer">28.Host</div>
+                <div className="logo-text-footer pb-4 flex justify-center">
+                    <img src={logo} alt="Logo" className="h-12" />
                 </div>
 
                 <h2 className="text-2xl font-bold text-center text-gray-800 mb-6">

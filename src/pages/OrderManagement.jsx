@@ -29,18 +29,22 @@ const OrderManagement = () => {
         showTotal: (total) => `Tổng cộng: ${total} đơn hàng`,
     });
 
+    // Hàm định dạng số tiền theo định dạng Việt Nam
     const formatCurrency = (amount) => {
         return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(amount);
     };
 
+    // Hàm định dạng ngày giờ sang chuỗi
     const formatDateTime = (dateString) => {
         return dayjs(dateString).format('DD/MM/YYYY HH:mm');
     };
 
+    // Hàm tính toán thời gian tương đối (mấy giờ trước, mấy ngày trước)
     const getTimeAgo = (dateString) => {
         return dayjs(dateString).fromNow();
     };
 
+    // Hàm trả về màu sắc tương ứng với trạng thái đơn hàng
     const getStatusColor = (status) => {
         const colorMap = {
             pending: 'orange',
@@ -50,6 +54,7 @@ const OrderManagement = () => {
         return colorMap[status] || 'default';
     };
 
+    // Hàm trả về văn bản hiển thị tương ứng với trạng thái đơn hàng
     const getStatusText = (status) => {
         const textMap = {
             pending: 'Chờ thanh toán',
@@ -155,6 +160,7 @@ const OrderManagement = () => {
         },
     ];
 
+    // Hàm tải danh sách đơn hàng từ API với bộ lọc
     const fetchOrders = async () => {
         setLoading(true);
         try {
@@ -199,6 +205,7 @@ const OrderManagement = () => {
         fetchOrders();
     }, [pagination.current, pagination.pageSize, selectedStatus, dateRange]);
 
+    // Hàm xử lý khi thay đổi trang hoặc số lượng hiển thị
     const handleTableChange = (paginationObj) => {
         setPagination({
             ...pagination,
@@ -207,26 +214,31 @@ const OrderManagement = () => {
         });
     };
 
+    // Hàm xử lý khi tìm kiếm đơn hàng
     const handleSearch = () => {
         setPagination({ ...pagination, current: 1 });
         fetchOrders();
     };
 
+    // Hàm xử lý khi thay đổi bộ lọc
     const handleFilterChange = () => {
         setPagination({ ...pagination, current: 1 });
         fetchOrders();
     };
 
+    // Hàm xử lý khi thay đổi khoảng thời gian lọc
     const handleDateRangeChange = (dates) => {
         setDateRange(dates || [null, null]);
         setPagination({ ...pagination, current: 1 });
     };
 
+    // Hàm xử lý xem chi tiết đơn hàng
     const viewOrder = (record) => {
         setSelectedOrderId(record.id);
         setShowOrderDetailPopup(true);
     };
 
+    // Hàm xử lý sau khi đơn hàng bị hủy để tải lại danh sách
     const handleOrderCancelled = () => {
         fetchOrders();
     };

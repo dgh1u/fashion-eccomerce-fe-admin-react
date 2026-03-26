@@ -106,6 +106,7 @@ const ProductManagement = () => {
         },
     ];
 
+    // Hàm tải danh sách sản phẩm từ API với bộ lọc
     const fetchProducts = async () => {
         setLoading(true);
         try {
@@ -138,6 +139,7 @@ const ProductManagement = () => {
         fetchProducts();
     }, [pagination.current, pagination.pageSize, selectedFirstClass, selectedDel]);
 
+    // Hàm xử lý khi thay đổi trang hoặc số lượng hiển thị
     const handleTableChange = (paginationObj) => {
         setPagination({
             ...pagination,
@@ -146,29 +148,35 @@ const ProductManagement = () => {
         });
     };
 
+    // Hàm xử lý khi tìm kiếm sản phẩm
     const handleSearch = () => {
         setPagination({ ...pagination, current: 1 });
         fetchProducts();
     };
 
+    // Hàm xử lý khi thay đổi bộ lọc
     const handleFilterChange = () => {
         setPagination({ ...pagination, current: 1 });
         fetchProducts();
     };
 
+    // Hàm xử lý xem chi tiết sản phẩm
     const viewProduct = (record) => {
         setSelectedProductId(record.id);
         setShowProductDetailPopup(true);
     };
 
+    // Hàm xử lý sau khi sản phẩm được cập nhật để tải lại danh sách
     const handleProductUpdated = () => {
         fetchProducts();
     };
 
+    // Hàm xử lý chuyển đến trang chỉnh sửa sản phẩm
     const editProduct = (record) => {
         navigate(`/home/update-product/${record.id}`);
     };
 
+    // Hàm hiển thị xác nhận và xóa sản phẩm
     const confirmDelete = (record) => {
         Modal.confirm({
             title: 'Xóa bài viết',

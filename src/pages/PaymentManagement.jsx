@@ -18,6 +18,7 @@ export default function PaymentManagement() {
         showTotal: (total) => `Tổng cộng: ${total} bản ghi`,
     });
 
+    // Hàm tải danh sách thanh toán từ API với bộ lọc
     const fetchPayments = async () => {
         setLoading(true);
         try {
@@ -51,11 +52,13 @@ export default function PaymentManagement() {
         fetchPayments();
     }, [pagination.current, pagination.pageSize]);
 
+    // Hàm xử lý khi thay đổi bộ lọc ngày
     const handleDateChange = () => {
         setPagination({ ...pagination, current: 1 });
         fetchPayments();
     };
 
+    // Hàm xử lý khi thay đổi trang hoặc số lượng hiển thị
     const handleTableChange = (newPagination) => {
         setPagination({
             ...pagination,
@@ -64,6 +67,7 @@ export default function PaymentManagement() {
         });
     };
 
+    // Hàm định dạng số tiền theo định dạng Việt Nam
     const formatCurrency = (value) => {
         return `${value.toLocaleString()}₫`;
     };
@@ -72,11 +76,13 @@ export default function PaymentManagement() {
         .filter((item) => item.success)
         .reduce((sum, item) => sum + (item.amount || 0), 0);
 
+    // Hàm vô hiệu hóa ngày bắt đầu không hợp lệ
     const disabledStartDate = (current) => {
         if (!endDate) return false;
         return current && current.isAfter(endDate, 'day');
     };
 
+    // Hàm vô hiệu hóa ngày kết thúc không hợp lệ
     const disabledEndDate = (current) => {
         if (!startDate) return false;
         return current && current.isBefore(startDate, 'day');
